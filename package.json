@@ -1,0 +1,58 @@
+{
+  "name": "shopify-express-boilerplate",
+  "version": "2026.07.11",
+  "description": "Shopify Boilerplate Code written in React, Node, Express, MongoDB and GraphQL",
+  "type": "module",
+  "author": {
+    "name": "Harshdeep Singh Hura",
+    "url": "https://harshdeephura.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kinngh/shopify-node-express-mongodb-app.git"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=dev nodemon server/index.js --ignore client/ --ignore dist/ ",
+    "build": "vite build --config=./client/vite.config.js",
+    "start": "NODE_ENV=prod node server/index.js",
+    "-----> utils <-----": "",
+    "update": "ncu -u",
+    "pretty": "prettier --write .",
+    "-----> Tunnel <-----": "",
+    "ngrok:auth": "ngrok authtoken <your-auth-token>",
+    "ngrok": "ngrok http 8081",
+    "cloudflare": "cloudflared tunnel --url localhost:8081",
+    "-----> Shopify <-----": "",
+    "g:install": "npm i -g @shopify/cli@latest",
+    "shopify": "shopify",
+    "update:config": "node _developer/tomlWriter.js; npm run pretty; shopify app deploy;",
+    "update:url": "node _developer/updateDashboard.js",
+    "-----> Reserved Scripts <-----": "",
+    "preserve": "npm run build"
+  },
+  "dependencies": {
+    "@shopify/polaris": "^13.9.5",
+    "@shopify/shopify-api": "^13.1.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "cryptr": "^6.4.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.7.4",
+    "raviger": "^5.3.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "serve-static": "^2.2.1"
+  },
+  "devDependencies": {
+    "@iarna/toml": "^2.2.5",
+    "@shopify/polaris-types": "^1.0.7",
+    "@vitejs/plugin-react": "^6.0.3",
+    "concurrently": "^10.0.3",
+    "ngrok": "^5.0.0-beta.2",
+    "nodemon": "^3.1.14",
+    "npm-check-updates": "^22.2.9",
+    "prettier": "^3.9.5",
+    "vite": "^8.1.4"
+  }
+}
